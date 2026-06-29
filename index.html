@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake Social Media Account Detector</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+
+    <nav>
+
+        <div class="logo">
+
+            <img src="assets/logo.png">
+
+            <h2>Fake Social Media Detector</h2>
+
+
+
+        </div>
+
+        <ul>
+
+
+            <li><a href="#home"><i class="fas fa-house"></i> Home</a></li>
+
+            <li><a href="#detect"><i class="fas fa-magnifying-glass"></i> Detection</a></li>
+
+            <li><a href="#about"><i class="fas fa-circle-info"></i> About</a></li>
+
+            <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+
+        </ul>
+
+    </nav>
+
+    <!-- Hero -->
+
+    <section class="hero">
+
+        <div class="overlay">
+
+            <div class="hero-content">
+
+                <h1>Detect Fake Social Media Accounts</h1>
+
+                <p class="tagline">Detect Fake. Protect Trust. Powered by AI.</p>
+
+                <p class="description">
+                    AI-powered detection of fake social media accounts to protect users from scams and impersonation.
+                </p>
+
+
+
+                <a href="#detect">
+
+                    <button>
+
+                        Start Detection
+
+                    </button>
+                    <div class="stats">
+                        <div class="stat">
+                            <h2>95%</h2>
+                            <p>Detection Accuracy</p>
+                        </div>
+
+                        <div class="stat">
+                            <h2>10K+</h2>
+                            <p>Profiles Analyzed</p>
+                        </div>
+
+                        <div class="stat">
+                            <h2>24/7</h2>
+                            <p>AI Protection</p>
+                        </div>
+                    </div>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+    <section class="features">
+        <h2>Why Choose FSMD?</h2>
+
+        <div class="feature-container">
+
+            <div class="card">
+                <h3>🤖 AI Detection</h3>
+                <p>Detects fake social media accounts using AI and machine learning.</p>
+            </div>
+
+            <div class="card">
+                <h3>🔒 Secure Analysis</h3>
+                <p>Your profile analysis is safe, secure, and privacy-focused.</p>
+            </div>
+
+            <div class="card">
+                <h3>⚡ Fast Results</h3>
+                <p>Get instant predictions within seconds.</p>
+            </div>
+
+            <div class="card">
+                <h3>📊 Detailed Report</h3>
+                <p>View confidence score and analysis for every profile.</p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <section class="detect" id="detect">
+
+        <div class="detect-box">
+
+            <h2><i class="fas fa-shield-alt"></i> AI Account Detection</h2>
+
+            <p class="detect-text">
+                Enter a social media username and let our AI model analyze the profile.
+            </p>
+
+            <div class="input-group">
+                <label><i class="fas fa-globe"></i> Platform</label>
+                <select id="platform">
+                    <option>Instagram</option>
+                    <option>Facebook</option>
+                    <option>Twitter (X)</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label><i class="fas fa-user"></i> Username</label>
+                <input type="text" id="username" placeholder="@username">
+            </div>
+
+
+
+            <div class="input-group">
+                <label><i class="fas fa-users"></i> Followers</label>
+                <input type="number" id="followers" placeholder="Enter follower count">
+            </div>
+
+            <div class="input-group">
+                <label><i class="fas fa-user-plus"></i> Following</label>
+                <input type="number" id="following" placeholder="Enter following count">
+            </div>
+
+            <div class="input-group">
+                <label><i class="fas fa-images"></i> Posts</label>
+                <input type="number" id="posts" placeholder="Enter number of posts">
+            </div>
+
+            <div class="input-group">
+                <label><i class="fas fa-calendar-alt"></i> Account Age</label>
+                <input type="number" id="accountAge" placeholder="Age in years">
+            </div>
+
+            <div class="input-group">
+                <label><i class="fas fa-image"></i> Profile Picture</label>
+                <select id="profilePicture">
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label><i class="fas fa-circle-check"></i> Verified</label>
+                <select id="verified">
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+
+            <button class="detect-btn" onclick="detectAccount()">
+                <i class="fas fa-magnifying-glass"></i>
+                Analyze Account
+            </button>
+
+            <div id="loading" style="display:none;">
+                Loading...
+            </div>
+
+            <div id="result" style="display:none; margin-top:25px;">
+            
+                <h2>Analysis Result</h2>
+            
+                <p><b>Follower Count:</b> <span id="followersResult"></span></p>
+            
+                <p><b>Following Count:</b> <span id="followingResult"></span></p>
+            
+                <p><b>Posts:</b> <span id="postsResult"></span></p>
+            
+                <p><b>Account Age:</b> <span id="ageResult"></span></p>
+            
+                <p><b>Profile Picture:</b> <span id="profilePicResult"></span></p>
+            
+                <p><b>Verified:</b> <span id="verifiedResult"></span></p>
+            
+                <hr>
+            
+                <h3 id="prediction"></h3>
+            
+            </div>
+
+        </div>
+
+    </section>
+    <!-- About -->
+
+    <section id="about" class="about">
+
+        <h2>About Project</h2>
+
+        <p>
+
+            Fake Social Media Detector is an AI-assisted web application built using Java Spring Boot that analyzes
+            social media
+            profiles based on multiple credibility indicators, including account activity, follower patterns, and
+            engagement
+            metrics, to identify potentially fake or suspicious accounts.<br>
+            This project uses Java Spring Boot and REST APIs to analyze social media account characteristics such as follower
+            ratio, account age, posting activity, profile completeness, and verification status to identify potentially fake or
+            suspicious accounts.
+        </p>
+
+    </section>
+
+    <!-- Contact -->
+
+    <section id="contact" class="contact">
+
+        <h2>Contact</h2>
+
+        <p>
+            Name : Harshavardhini R<br>
+
+
+        </p>
+        <p>
+            Email : harshavardhiniraja27@gmail.com
+        </p>
+        <p>
+            Department of Computer Science and Engineering
+        </p>
+
+        <p>
+
+            First Year Project
+
+        </p>
+
+
+
+    </section>
+
+    <footer>
+
+        <p>
+
+            © 2026 Fake Social Media Detector
+
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
